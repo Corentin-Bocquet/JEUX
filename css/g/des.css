@@ -1,0 +1,51 @@
+/* Dés animés communs (js/games/lib/des_view.js) : importé par quatre21.css, desmenteurs.css,
+   cochon.css et fermeboite.css */
+.g-des-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 40px; }
+.g-des-d { position: relative; border-radius: 16px; padding: 0; background: none; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.g-des-d:disabled { cursor: default; }
+.g-des-d.can { cursor: pointer; }
+.g-des-d.can .die { box-shadow: 0 4px 0 #B9BCD0, 0 8px 14px rgba(0,0,0,.25), 0 0 0 2px rgba(255,255,255,.35); }
+.g-des-d.can .die.held { box-shadow: 0 0 0 3px var(--gold), 0 10px 0 #B9BCD0, 0 14px 18px rgba(0,0,0,.25); }
+.g-des-d .die.held::after { content: "gardé"; position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-size: 10px; font-weight: 900; letter-spacing: .3px;
+  color: #1B1B3A; background: var(--gold); padding: 0 6px; border-radius: 99px; white-space: nowrap; }
+.g-des-d .die { position: relative; }
+.g-des-d.hl .die { box-shadow: 0 0 0 3px #FFE27A, 0 0 18px 4px rgba(255,226,122,.75), 0 4px 0 #B9BCD0; animation: g-des-glow 1s ease-in-out infinite alternate; }
+.g-des-d.dim .die { opacity: .38; filter: grayscale(.6); }
+.g-des-d.roll { animation: g-des-toss var(--dur, 700ms) cubic-bezier(.22,.7,.3,1) both; z-index: 2; }
+.g-des-d.roll .die { box-shadow: 0 10px 18px rgba(0,0,0,.35); }
+.g-des-d.land .die { animation: g-des-land .26s ease-out; }
+@keyframes g-des-toss {
+  0% { transform: translate(var(--dx), -110px) rotate(var(--r0)) scale(.6); opacity: 0; }
+  12% { opacity: 1; }
+  48% { transform: translate(calc(var(--dx) * -.35), 4px) rotate(calc(var(--r0) * -.25)) scale(1.06); }
+  64% { transform: translate(calc(var(--dx) * .18), -18px) rotate(calc(var(--r0) * .08)) scale(1); }
+  80% { transform: translate(0, 2px) rotate(-5deg) scale(1.04, .94); }
+  90% { transform: translate(0, -3px) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes g-des-land { 0% { transform: scale(1.14, .84); } 55% { transform: scale(.95, 1.06); } 100% { transform: none; } }
+@keyframes g-des-glow { to { box-shadow: 0 0 0 3px #FFE27A, 0 0 26px 8px rgba(255,226,122,.45), 0 4px 0 #B9BCD0; } }
+
+/* dé caché (sous le gobelet) */
+.die.g-des-hid { display: grid; place-items: center; background: linear-gradient(160deg, #4C1D95, #2E1065); box-shadow: 0 4px 0 #1E0B45, 0 8px 14px rgba(0,0,0,.3); }
+.die.g-des-hid span { grid-area: 1 / 1 / 4 / 4; color: rgba(255,255,255,.75); font-family: var(--title); font-size: 26px; font-weight: 900; }
+
+/* tailles */
+.g-des-lg .die { width: 64px; height: 64px; border-radius: 16px; padding: 9px; }
+.g-des-lg .die i { width: 11px; height: 11px; }
+.g-des-lg { gap: 12px; }
+.g-des-sm { gap: 5px; min-height: 0; }
+.g-des-sm .die { width: 34px; height: 34px; border-radius: 9px; padding: 5px; box-shadow: 0 2px 0 #B9BCD0, 0 4px 8px rgba(0,0,0,.25); }
+.g-des-sm .die i { width: 6px; height: 6px; }
+.g-des-sm .die.g-des-hid span { font-size: 16px; }
+.g-des-sm .g-des-d { border-radius: 9px; }
+.g-des-sm .g-des-d .die.held::after { display: none; }
+.g-des-xs { gap: 3px; min-height: 0; }
+.g-des-xs .die { width: 24px; height: 24px; border-radius: 6px; padding: 3px; box-shadow: 0 2px 0 #B9BCD0; }
+.g-des-xs .die i { width: 4.5px; height: 4.5px; }
+.g-des-xs .die.g-des-hid span { font-size: 12px; }
+.g-des-xs .g-des-d .die.held::after { display: none; }
+.g-des-inl { display: inline-flex; vertical-align: middle; }
+.g-des-inl .die { box-shadow: 0 2px 0 #B9BCD0; }
+
+@media (prefers-reduced-motion: reduce) { .g-des-d, .g-des-d .die { animation: none !important; } }

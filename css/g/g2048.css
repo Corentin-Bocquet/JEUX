@@ -1,0 +1,46 @@
+@import url("course.css");
+.g-g2048 { max-width: 440px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.g-g2048-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.g-g2048-stat { position: relative; display: flex; flex-direction: column; align-items: center; padding: 5px 6px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); }
+.g-g2048-stat span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--dim); }
+.g-g2048-stat b { font-family: var(--title); font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.g-g2048-stat.main { background: linear-gradient(160deg, #F59E0B, #EA580C); border-color: #C2410C; color: #fff; }
+.g-g2048-stat.main span { color: rgba(255,255,255,.85); }
+.g-g2048-gain { position: absolute; left: 50%; top: 8px; font-family: var(--title); font-weight: 800; font-size: 18px; color: #FFF7D6; text-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; animation: g-g2048-gain .7s ease-out forwards; }
+@keyframes g-g2048-gain { from { transform: translate(-50%, 0); opacity: 1; } to { transform: translate(-50%, -34px); opacity: 0; } }
+
+.g-g2048-board { --n: 4; --g: 9px; position: relative; width: 100%; aspect-ratio: 1; border-radius: 18px; padding: 0; background: #8B7A69; box-shadow: 0 5px 0 #6B5D50, 0 14px 30px rgba(0,0,0,.3); container-type: inline-size; touch-action: none; cursor: grab; }
+.g-g2048-board.big { --g: 7px; }
+.g-g2048-board.nope { animation: g-g2048-nope .22s; }
+@keyframes g-g2048-nope { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.g-g2048-cells { position: absolute; inset: 0; padding: var(--g); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--g); }
+.g-g2048-cells i { border-radius: 10px; background: rgba(238, 228, 218, .32); }
+.g-g2048-tiles { position: absolute; inset: 0; }
+.g-g2048-tile { --x: 0; --y: 0; position: absolute; left: var(--g); top: var(--g); width: calc((100% - (var(--n) + 1) * var(--g)) / var(--n)); height: calc((100% - (var(--n) + 1) * var(--g)) / var(--n));
+  transform: translate(calc(var(--x) * (100% + var(--g))), calc(var(--y) * (100% + var(--g)))); transition: transform .11s ease-in-out; will-change: transform; }
+.g-g2048-in { width: 100%; height: 100%; border-radius: 10px; display: grid; place-items: center; font-family: var(--title); font-weight: 800; line-height: 1;
+  background: var(--bgc, #EEE4DA); color: var(--fg, #776E65); box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); --fs: 12.5cqw; font-size: calc(var(--fs) * var(--k, 1)); }
+.g-g2048-board.big .g-g2048-in { --k: .8; border-radius: 8px; }
+.g-g2048-in.d3 { --fs: 10.5cqw; } .g-g2048-in.d4 { --fs: 8.2cqw; } .g-g2048-in.d5 { --fs: 6.6cqw; } .g-g2048-in.d6 { --fs: 5.4cqw; }
+.g-g2048-tile.new .g-g2048-in { animation: g-g2048-new .18s ease-out .02s both; }
+.g-g2048-tile.pop .g-g2048-in { animation: g-g2048-pop .2s ease-out; }
+@keyframes g-g2048-new { from { transform: scale(0); opacity: 0; } }
+@keyframes g-g2048-pop { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.g-g2048-tile[data-e="1"] { --bgc: #EEE4DA; --fg: #776E65; }
+.g-g2048-tile[data-e="2"] { --bgc: #EDE0C8; --fg: #776E65; }
+.g-g2048-tile[data-e="3"] { --bgc: #F2B179; --fg: #fff; }
+.g-g2048-tile[data-e="4"] { --bgc: #F59563; --fg: #fff; }
+.g-g2048-tile[data-e="5"] { --bgc: #F67C5F; --fg: #fff; }
+.g-g2048-tile[data-e="6"] { --bgc: #F65E3B; --fg: #fff; }
+.g-g2048-tile[data-e="7"] { --bgc: #EDCF72; --fg: #fff; }
+.g-g2048-tile[data-e="8"] { --bgc: #EDCC61; --fg: #fff; }
+.g-g2048-tile[data-e="9"] { --bgc: #EDC850; --fg: #fff; }
+.g-g2048-tile[data-e="10"] { --bgc: #EDC53F; --fg: #fff; }
+.g-g2048-tile[data-e="10"] .g-g2048-in, .g-g2048-tile[data-e="11"] .g-g2048-in { box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 0 18px 3px rgba(243, 215, 116, .55); }
+.g-g2048-tile[data-e="11"] { --bgc: #EDC22E; --fg: #fff; }
+.g-g2048-tile[data-e="12"] { --bgc: #7C3AED; --fg: #fff; }
+.g-g2048-tile[data-e="13"] { --bgc: #1F2937; --fg: #FDE68A; }
+.g-g2048-veil { position: absolute; inset: 0; border-radius: 18px; display: grid; place-items: center; background: rgba(238, 228, 218, .55); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 3; }
+.g-g2048-veil.on { opacity: 1; }
+.g-g2048-veil span { font-family: var(--title); font-size: 28px; color: #fff; background: rgba(60, 40, 20, .78); padding: 10px 20px; border-radius: 18px; text-align: center; line-height: 1.15; }
+.g-g2048-veil small { display: block; font-family: var(--font); font-size: 14px; font-weight: 700; opacity: .85; margin-top: 4px; }

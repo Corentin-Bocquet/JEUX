@@ -1,0 +1,44 @@
+/* ---------- Hex ---------- */
+.g-hex { max-width: 560px; margin: 0 auto; }
+.g-hex-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 8px; }
+.g-hex-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); min-width: 0; transition: border-color .2s, box-shadow .2s; }
+.g-hex-chip.c1.turn { border-color: #E53935; box-shadow: 0 0 0 3px rgba(229,57,53,.3); }
+.g-hex-chip.c2.turn { border-color: #1E7BE0; box-shadow: 0 0 0 3px rgba(30,123,224,.3); }
+.g-hex-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 800; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-hex-name small { font-size: 11px; color: var(--dim); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.g-hex-count { font-family: var(--title); font-size: 24px; line-height: 1; }
+.g-hex-dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.g-hex-dot.c1 { background: radial-gradient(circle at 35% 30%, #FF8A80, #E53935 55%, #8E1414); }
+.g-hex-dot.c2 { background: radial-gradient(circle at 35% 30%, #90CAF9, #1E7BE0 55%, #0D3F86); }
+
+.g-hex-swap { margin: 0 0 6px; padding: 8px 10px; border-radius: 16px; background: color-mix(in srgb, var(--gold) 18%, var(--card)); border: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  display: flex; align-items: center; gap: 10px; animation: g-hex-in .3s ease-out; }
+.g-hex-swap p { margin: 0; flex: 1; font-size: 13px; line-height: 1.3; }
+.g-hex-swap .btn { flex: none; }
+.g-hex-swap.info { justify-content: center; font-size: 13px; }
+@keyframes g-hex-in { from { transform: scale(.92); opacity: 0; } }
+
+.g-hex-frame { display: flex; justify-content: center; padding: 6px 0; }
+.g-hex-svg { display: block; width: 100%; height: auto; max-height: min(58vh, 640px); filter: drop-shadow(0 10px 18px rgba(0,0,0,.3)); -webkit-tap-highlight-color: transparent; }
+.g-hex-frame.tight .g-hex-svg { max-height: min(50vh, 600px); }
+.g-hex-edge.r { fill: #E53935; }
+.g-hex-edge.b { fill: #1E7BE0; }
+.g-hex-cell { fill: #F3E3C3; stroke: #6B4A22; stroke-width: .045; transition: fill .15s; }
+.g-hex-cell.can { cursor: pointer; }
+.g-hex-cell.can:hover { fill: #FFF3D6; }
+.g-hex-cell.sel { fill: #FFE38A; }
+.g-hex-stone circle:first-child { stroke: rgba(0,0,0,.35); stroke-width: .03; }
+.g-hex-stone.c1 circle:first-child { fill: url(#ghexr); }
+.g-hex-stone.c2 circle:first-child { fill: url(#ghexb); }
+.g-hex-stone { pointer-events: none; }
+.g-hex-stone .dot { fill: #fff; opacity: .9; }
+.g-hex-stone.drop { animation: g-hex-drop .28s cubic-bezier(.3, 1.4, .6, 1); }
+.g-hex-stone.win circle:first-child { stroke: #FDE047; stroke-width: .09; }
+.g-hex-stone.win { animation: g-hex-win .8s ease-in-out infinite alternate; }
+.g-hex-ghost { pointer-events: none; opacity: .8; stroke: #fff; stroke-width: .05; animation: g-hex-pulse 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.g-hex-ghost.c1 { fill: #E53935; } .g-hex-ghost.c2 { fill: #1E7BE0; }
+@keyframes g-hex-drop { from { transform: scale(1.8); opacity: 0; } }
+@keyframes g-hex-win { to { transform: scale(1.12); } }
+@keyframes g-hex-pulse { 50% { transform: scale(.85); } }
+.g-hex-act { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .g-hex-stone.drop, .g-hex-stone.win, .g-hex-ghost { animation: none; } }

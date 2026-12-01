@@ -1,0 +1,26 @@
+@import url("course.css");
+.g-puzzle { max-width: 440px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.g-puzzle-stats { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; margin-bottom: 10px; }
+.g-puzzle-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 6px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); }
+.g-puzzle-stat span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--dim); }
+.g-puzzle-stat b { font-family: var(--title); font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.g-puzzle-model { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); font-size: 12.5px; font-weight: 800; line-height: 1.1; }
+.g-puzzle-model small { font-weight: 700; color: var(--dim); }
+.g-puzzle-thumb { width: 46px; height: 46px; flex: none; border-radius: 10px; border: 2px solid #fff; background: #333 center / cover; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: zoom-in; touch-action: none; padding: 0; }
+
+.g-puzzle-board { --n: 4; --g: 3px; position: relative; width: 100%; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(160deg, #0C4A6E, #082F49); box-shadow: 0 5px 0 #062538, 0 14px 30px rgba(0,0,0,.3); padding: 0; touch-action: none; overflow: hidden; }
+.g-puzzle-tiles { position: absolute; inset: 6px; }
+.g-puzzle-tile { --x: 0; --y: 0; position: absolute; left: 0; top: 0; width: calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); height: calc((100% - (var(--n) - 1) * var(--g)) / var(--n));
+  transform: translate(calc(var(--x) * (100% + var(--g))), calc(var(--y) * (100% + var(--g)))); transition: transform .12s ease-out, box-shadow .3s, border-radius .4s;
+  border: 0; padding: 0; border-radius: 8px; background-color: #333; background-repeat: no-repeat; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), inset 0 -3px 0 rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.3); will-change: transform; }
+.g-puzzle-tile.ok { box-shadow: inset 0 0 0 2px rgba(134, 239, 172, .75), inset 0 -3px 0 rgba(0,0,0,.2), 0 2px 4px rgba(0,0,0,.3); }
+.g-puzzle-tile.nope { animation: g-puzzle-nope .2s; }
+@keyframes g-puzzle-nope { 30% { filter: brightness(1.4) saturate(.4); } }
+.g-puzzle-num { position: absolute; left: 4px; top: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; display: grid; place-items: center; font-family: var(--title); font-size: 13px; font-weight: 800; color: #fff; background: rgba(8, 20, 40, .72); line-height: 1; }
+.g-puzzle-board.win .g-puzzle-tile { border-radius: 0; box-shadow: none; }
+.g-puzzle-board.win .g-puzzle-num { opacity: 0; transition: opacity .4s; }
+.g-puzzle-board.win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 48%, transparent 66%); background-size: 250% 100%; animation: g-puzzle-shine 1.2s ease-out .15s both; pointer-events: none; }
+@keyframes g-puzzle-shine { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+.g-puzzle-board.off .g-puzzle-tile { filter: grayscale(.5) brightness(.8); cursor: default; }
+.g-puzzle-full { position: absolute; inset: 6px; border-radius: 10px; background: center / cover no-repeat; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 4; }
+.g-puzzle-full.on { opacity: 1; }

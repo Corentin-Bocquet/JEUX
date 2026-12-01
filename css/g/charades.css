@@ -1,0 +1,59 @@
+.g-charades { --acc: #B45309; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; }
+.g-charades-bar { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.g-charades-num { font-family: var(--title); font-size: 17px; font-weight: 800; }
+.g-charades-tag { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; background: color-mix(in srgb, var(--acc) 25%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+.g-charades-tag.d { background: color-mix(in srgb, var(--purple) 22%, transparent); border-color: color-mix(in srgb, var(--purple) 55%, transparent); }
+.g-charades-me { margin-left: auto; color: var(--dim); } .g-charades-me b { color: var(--txt); font-family: var(--title); font-size: 17px; }
+.g-charades-clock { font-family: var(--title); font-weight: 800; font-size: 19px; min-width: 50px; text-align: right; }
+.g-charades-clock.hot { color: var(--red); animation: g-charades-blink .7s infinite alternate; }
+@keyframes g-charades-blink { to { opacity: .55; } }
+.g-charades-prog { height: 6px; border-radius: 6px; background: var(--card2); overflow: hidden; margin-top: 6px; }
+.g-charades-prog i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #F59E0B, var(--acc)); transition: width .25s linear; }
+.g-charades-prog i.hot { background: var(--red); } .g-charades-prog i.soft { background: var(--dim2); }
+.g-charades-card { position: relative; border-radius: 22px; padding: 18px 18px 16px; color: #3B2A14; background: linear-gradient(160deg, #FFF7E6, #FDEBC8); border: 2px solid #E9C98B; box-shadow: 0 6px 0 #D4A95A, 0 12px 28px rgba(0,0,0,.22); animation: g-charades-pop .3s ease both; }
+.g-charades-card.d { background: linear-gradient(160deg, #F5F0FF, #E7DDFF); border-color: #C4B5FD; box-shadow: 0 6px 0 #A78BFA, 0 12px 28px rgba(0,0,0,.22); color: #2E1F5E; }
+.g-charades-lines p { margin: 0 0 8px; font-size: clamp(17px, 4.8vw, 20px); line-height: 1.35; font-weight: 600; }
+.g-charades-lines p:last-child { margin-bottom: 0; }
+.g-charades-lines p.tout { font-family: var(--title); font-weight: 800; font-size: clamp(18px, 5.2vw, 22px); padding-top: 8px; border-top: 2px dashed #E2B66A; }
+.g-charades-card.small .g-charades-lines p { font-size: 15px; margin-bottom: 4px; }
+.g-charades-answer { margin-top: 10px; font-size: 17px; } .g-charades-answer b { font-family: var(--title); font-size: 24px; text-transform: uppercase; color: #B45309; }
+.g-charades-card.d .g-charades-answer b { color: #6D28D9; }
+.g-charades-mask { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; }
+.g-charades-letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.g-charades-l { width: 24px; height: 32px; border-bottom: 3px solid var(--txt); display: grid; place-items: center; font-family: var(--title); font-weight: 800; font-size: 21px; }
+.g-charades-l.on { color: var(--gold); animation: g-charades-pop .35s ease both; }
+.g-charades-letters.long .g-charades-l { width: 18px; font-size: 17px; height: 28px; }
+.g-charades-gap { width: 12px; display: grid; place-items: end center; font-weight: 800; font-size: 20px; }
+.g-charades-form { display: flex; gap: 8px; }
+.g-charades-in { flex: 1; min-width: 0; min-height: 52px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--txt); padding: 0 14px; font-size: 18px; font-weight: 700; outline: none; }
+.g-charades-in:focus { border-color: var(--acc); }
+.g-charades-send { min-width: 58px; font-size: 20px; }
+.g-charades-fb { min-height: 22px; text-align: center; font-size: 14.5px; border-radius: 12px; }
+.g-charades-fb.bad { color: var(--red); } .g-charades-fb.close { color: var(--orange); }
+.g-charades-fb.shake { animation: g-charades-shake .35s ease; }
+@keyframes g-charades-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.g-charades-yay { text-align: center; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--green) 22%, transparent); font-size: 17px; animation: g-charades-pop .3s ease both; }
+.g-charades-yay b { text-transform: uppercase; font-family: var(--title); }
+.g-charades-plus { margin-left: 8px; color: var(--green); font-family: var(--title); font-weight: 800; }
+.g-charades-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.g-charades-chip { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--card2); color: var(--dim); }
+.g-charades-chip.done { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--txt); }
+.g-charades-intro { text-align: center; padding: 40px 10px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.g-charades-ready { font-family: var(--title); font-size: 44px; font-weight: 800; color: #F59E0B; animation: g-charades-pulse 1s ease infinite; }
+@keyframes g-charades-pulse { 50% { transform: scale(1.08); } }
+.g-charades-cd { width: 100%; max-width: 260px; height: 7px; border-radius: 7px; background: var(--card2); overflow: hidden; }
+.g-charades-cd i { display: block; height: 100%; background: #F59E0B; transform-origin: left; animation: g-charades-shrink linear both; }
+@keyframes g-charades-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.g-charades-ask, .g-charades-reveal { display: flex; flex-direction: column; gap: 10px; }
+.g-charades-banner { text-align: center; font-family: var(--title); font-weight: 800; font-size: 21px; padding: 10px; border-radius: 16px; animation: g-charades-pop .3s ease both; }
+.g-charades-banner.ok { background: color-mix(in srgb, var(--green) 22%, transparent); }
+.g-charades-banner.bad { background: color-mix(in srgb, var(--red) 20%, transparent); }
+.g-charades-results { display: flex; flex-direction: column; gap: 5px; }
+.g-charades-res { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+.g-charades-res b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-charades-res.ok > span:first-child, .g-charades-res.ok .g-charades-pts { color: var(--green); }
+.g-charades-res.me { box-shadow: inset 0 0 0 2px var(--gold); }
+.g-charades-pts { font-family: var(--title); font-weight: 800; }
+.g-charades-next { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--dim); font-size: 13px; }
+.g-charades-next.end { font-family: var(--title); font-size: 20px; color: var(--txt); }
+@keyframes g-charades-pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }

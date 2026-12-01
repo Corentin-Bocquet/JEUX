@@ -1,0 +1,73 @@
+/* ---------- Awalé ---------- */
+.g-awale { max-width: 520px; margin: 0 auto; }
+.g-awale-store { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: var(--card); border: 2px solid var(--line);
+  margin: 6px 2px; transition: border-color .2s, box-shadow .2s; }
+.g-awale-store.turn { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+.g-awale-store.gain .g-awale-score { animation: g-awale-bump .45s ease-out; color: var(--gold); }
+@keyframes g-awale-bump { 40% { transform: scale(1.45); } }
+.g-awale-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.g-awale-who b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-awale-who small { font-size: 11px; color: var(--dim); font-weight: 700; }
+.g-awale-bank { display: flex; align-items: baseline; gap: 4px; }
+.g-awale-bank small { font-size: 12px; color: var(--dim); }
+.g-awale-score { font-family: var(--title); font-size: 26px; line-height: 1; min-width: 28px; text-align: right; display: inline-block; }
+.g-awale-meter { align-self: center; width: 56px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--txt) 12%, transparent); overflow: hidden; margin-right: 4px; }
+.g-awale-meter i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #D97706, #FBBF24); transition: width .4s ease; }
+
+.g-awale-board { position: relative; padding: 18px 10px; border-radius: 34px;
+  background:
+    repeating-linear-gradient(97deg, rgba(255,255,255,.05) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(88deg, rgba(0,0,0,.08) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #A0612B, #7A4219 55%, #5E3212);
+  box-shadow: 0 7px 0 #3B1F0A, 0 18px 30px rgba(0,0,0,.38), inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.25); }
+.g-awale-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.g-awale-groove { height: 10px; margin: 6px 14px; border-radius: 6px; background: linear-gradient(180deg, rgba(0,0,0,.28), rgba(255,255,255,.08)); }
+.g-awale-dir { position: absolute; left: 50%; transform: translateX(-50%); font-size: 10px; color: rgba(255,226,180,.75); letter-spacing: 6px; line-height: 1; }
+.g-awale-dir.top { top: 4px; }
+.g-awale-dir.bot { bottom: 4px; }
+
+.g-awale-pit { position: relative; aspect-ratio: .8; min-height: 44px; border-radius: 46%; padding: 0;
+  background: radial-gradient(circle at 50% 42%, #4A2510 0, #5B2E13 45%, #7B4520 78%, #8E5527 100%);
+  box-shadow: inset 0 6px 10px rgba(0,0,0,.55), inset 0 -2px 3px rgba(255,210,160,.25), 0 1px 0 rgba(255,220,170,.25);
+  transition: transform .15s, box-shadow .2s, filter .2s; cursor: default; }
+.g-awale-pit:disabled { opacity: 1; }
+.g-awale-pit.can { cursor: pointer; box-shadow: inset 0 6px 10px rgba(0,0,0,.55), 0 0 0 3px #FCD34D, 0 0 14px rgba(252,211,77,.65); animation: g-awale-glow 1.6s ease-in-out infinite; }
+.g-awale-pit.can:hover, .g-awale-pit.can:focus-visible { transform: translateY(-2px) scale(1.04); }
+.g-awale-pit.can:active { transform: scale(.95); }
+@keyframes g-awale-glow { 50% { box-shadow: inset 0 6px 10px rgba(0,0,0,.55), 0 0 0 3px #FDE68A, 0 0 22px rgba(252,211,77,.9); } }
+.g-awale-pit.no { filter: saturate(.6) brightness(.85); }
+.g-awale-pit.from { box-shadow: inset 0 6px 10px rgba(0,0,0,.55), 0 0 0 3px rgba(255,255,255,.7); }
+.g-awale-pit.last::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed rgba(255,236,200,.55); pointer-events: none; }
+.g-awale-pit.pop { animation: g-awale-pop .22s ease-out; }
+@keyframes g-awale-pop { 50% { transform: scale(1.08); } }
+.g-awale-pit.cap { animation: g-awale-cap .5s ease-in-out infinite alternate; box-shadow: inset 0 6px 10px rgba(0,0,0,.4), 0 0 0 3px #34D399, 0 0 18px rgba(52,211,153,.9); }
+@keyframes g-awale-cap { to { transform: scale(1.08); } }
+
+.g-awale-seeds { position: absolute; inset: 12% 10%; pointer-events: none; }
+.g-awale-seed { position: absolute; width: 30%; height: 20%; margin: -10% 0 0 -15%; border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%;
+  transform: rotate(var(--rot)); box-shadow: inset -1px -2px 2px rgba(0,0,0,.35), 0 1px 1px rgba(0,0,0,.5); }
+.g-awale-seed.t0 { background: radial-gradient(circle at 35% 30%, #F5E6C8, #C9A877 70%); }
+.g-awale-seed.t1 { background: radial-gradient(circle at 35% 30%, #EFE1C0, #B8925C 70%); }
+.g-awale-seed.t2 { background: radial-gradient(circle at 35% 30%, #F8EDD6, #D5B887 70%); }
+.g-awale-seed.t3 { background: radial-gradient(circle at 35% 30%, #E8D6B0, #A9824E 70%); }
+.g-awale-seed.new { animation: g-awale-drop .28s cubic-bezier(.3, 1.5, .6, 1); }
+@keyframes g-awale-drop { from { transform: translateY(-160%) rotate(var(--rot)) scale(1.3); opacity: 0; } }
+
+.g-awale-n { position: absolute; right: -3px; bottom: -3px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 12px; line-height: 1; color: #3B1F0A; background: #FDE7C1; box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.g-awale-row.top .g-awale-n { bottom: auto; top: -3px; }
+.g-awale-gain { position: absolute; left: -3px; top: -6px; padding: 1px 5px; border-radius: 9px; font-size: 12px; line-height: 16px; color: #064E3B; background: #6EE7B7;
+  box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.g-awale-gain.slam { background: #FCA5A5; color: #7F1D1D; }
+.g-awale-row.bot .g-awale-gain { top: auto; bottom: -5px; }
+
+.g-awale-note { text-align: center; font-weight: 800; font-size: 13px; padding: 7px 12px; margin: 6px 0 0; border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 20%, var(--card)); animation: g-awale-in .3s ease-out; }
+.g-awale-help { margin: 8px 6px 0; line-height: 1.35; }
+.g-awale-note.good { background: color-mix(in srgb, var(--green) 22%, var(--card)); }
+@keyframes g-awale-in { from { transform: scale(.9); opacity: 0; } }
+
+@media (min-width: 480px) { .g-awale-row { gap: 10px; } .g-awale-board { padding: 22px 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-awale-pit.can, .g-awale-pit.cap, .g-awale-seed.new, .g-awale-pit.pop { animation: none; }
+}
