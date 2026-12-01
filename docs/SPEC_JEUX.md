@@ -114,7 +114,7 @@ c'est le tour et ce qu'il faut faire. Sons : `ctx.sfx.tap()`, `.ok()`, `.bad()`,
   présente dans les choix, etc.).
 Lance `node --test tests/<id>.test.mjs` puis `npm test` (tout doit rester vert).
 
-Vérifie ENSUITE dans le navigateur (le serveur tourne sur http://localhost:8765 ; sinon lance-le en arrière-plan
+Vérifie ENSUITE dans le navigateur avec `OUT=<dossier> tools/verifier-jeux.sh <id1>,<id2>` (tests + partie complète + planche de captures `planche.png` à regarder), ou à la main (le serveur tourne sur http://localhost:8765 ; sinon lance-le en arrière-plan
 avec `npx http-server -p 8765 -s -c-1 .` depuis le repo) :
 `node tests/e2e/allgames.cjs /tmp/claude-0/-home-user-JEUX/0974fc9d-ac6e-5fa9-81cd-b07b2135ef2c/scratchpad/shots_<id> <id>`
 Ce script se connecte, lance ta partie contre des robots, fait jouer le joueur humain avec ton `bot`, et
