@@ -94,7 +94,7 @@ export async function render(A, main) {
         const info = gameInfo(g.id) || { name: g.id, icon: "jouer", color: "#6C5CE7" };
         const l = g.p - g.w - g.d;
         return h("button", { class: "gline", style: { textAlign: "left", width: "100%" }, onclick: () => openGame(A, g.id) },
-          tile(info.icon, 40, info.color),
+          (info.emoji ? h("span", { class: "emoji-tile", style: { background: info.color } }, info.emoji) : tile(info.icon, 40, info.color)),
           h("div", null, h("div", { class: "row between" }, h("b", null, info.name), h("span", { class: "small dim" }, `${g.p} partie${g.p > 1 ? "s" : ""}`)),
             h("div", { class: "meter" }, h("i", { style: { width: pct(g.w, g.p) + "%", background: "var(--green)" } }), h("i", { style: { width: pct(g.d, g.p) + "%", background: "var(--gold)" } }), h("i", { style: { width: pct(l, g.p) + "%", background: "var(--red)" } })),
             h("div", { class: "small dim", style: { marginTop: "3px" } }, [`${pct(g.w, g.p)}% gagnées`, g.time ? dur(g.time) : null, g.best != null ? `record ${fmt(g.best)}` : null, ago(g.last)].filter(Boolean).join(" · "))),
@@ -126,7 +126,7 @@ export async function render(A, main) {
     const history = h("div", { class: "card glass stack" }, h("div", { class: "h3" }, "Dernières parties"),
       rows.slice(-15).reverse().map((r) => {
         const info = gameInfo(r.game) || { name: r.game, icon: "jouer", color: "#6C5CE7" };
-        return h("div", { class: "row gap" }, tile(info.icon, 34, info.color),
+        return h("div", { class: "row gap" }, (info.emoji ? h("span", { class: "emoji-tile sm", style: { background: info.color } }, info.emoji) : tile(info.icon, 34, info.color)),
           h("div", { class: "grow" }, h("div", null, `${OUT[r.outcome][0]} ${info.name}`),
             h("div", { class: "small dim" }, [r.humans >= 2 ? (r.place ? `${r.place}e place entre amis` : "entre amis") : "solo", r.dur ? dur(r.dur) : null, ago(r.at)].filter(Boolean).join(" · "))),
           r.gems ? h("span", { class: "row", style: { gap: "3px", fontWeight: 800 } }, "+" + r.gems, gem(16)) : null);

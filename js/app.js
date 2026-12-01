@@ -182,3 +182,5 @@ async function showAuth() {
 }
 
 boot();
+// installation comme une appli (pas pendant les tests automatiques)
+if ("serviceWorker" in navigator && !MOCK) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

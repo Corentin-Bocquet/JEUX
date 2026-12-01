@@ -117,7 +117,7 @@ export function inviteBanner(A, inv) {
       h("div", { class: "ib-av", html: avatarHTML({ photo: from.avatar_url, avatar: from.equipped }, 46) }),
       h("div", { class: "grow" },
         h("div", { class: "ib-t" }, `${from.display_name} t'invite !`),
-        h("div", { class: "ib-s" }, tile(g.icon, 20, g.color), g.name)),
+        h("div", { class: "ib-s" }, (g.emoji ? h("span", null, g.emoji) : tile(g.icon, 20, g.color)), g.name)),
       h("button", { class: "iconbtn", "aria-label": "Masquer", onclick: () => close() }, icon("croix", 16))),
     h("div", { class: "row gap", style: { marginTop: "10px" } },
       h("button", { class: "btn ghost small grow", onclick: async () => {

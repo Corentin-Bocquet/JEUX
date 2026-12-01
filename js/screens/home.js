@@ -10,9 +10,9 @@ import { REWARDS } from "../catalog.js";
 let cat = "Tous";
 // illustrations facultatives : ajouter l'identifiant du jeu ici après avoir déposé assets/covers/<id>.webp
 // jeux sans illustration (planche 6 à recevoir) : tuile d'icône à la place
-const NO_COVER = new Set(["espion", "agents", "celebrites", "interdits", "dessine", "actionverite", "jamais", "susceptible", "tupreferes"]);
-const COVERS = GAMES.map((g) => g.id).filter((id) => !NO_COVER.has(id));
-const coverUrl = (id) => (COVERS.includes(id) ? `assets/covers/${id}.webp` : "");
+// les jeux qui ont un émoji n'ont pas encore d'illustration : grande vignette colorée à la place
+const coverUrl = (id) => { const g = gameInfo(id); return g && !g.emoji ? `assets/covers/${id}.webp` : ""; };
+const art = (g, size) => (g.emoji ? h("div", { class: "emoji-art", style: { fontSize: size + "px" } }, g.emoji) : tile(g.icon, size, g.color));
 
 export function render(A, main) {
   const p = A.profile;
@@ -94,7 +94,18 @@ export function render(A, main) {
   const refresh = () => { drawShelves(); drawGrid(); };
   refresh();
 
-  wrap.append(hero, daily, h("div", { style: { height: "12px" } }), join, invBox, roomsBox, favBox, topBox,
+  // jeu du jour (le même pour tout le monde ce jour-là) et jeu au hasard
+  const dayIdx = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const pool = GAMES.filter((g) => g.max > 1);
+  const todays = pool[(dayIdx * 37) % pool.length];
+  const spot = h("div", { class: "spotlight", style: `--gc:${todays.color}` },
+    h("button", { class: "spot-main", onclick: () => { sfx.tap(); openGame(A, todays.id); } },
+      coverUrl(todays.id) ? h("div", { class: "spot-cover", style: { backgroundImage: `url(${coverUrl(todays.id)})` } }) : h("div", { class: "spot-cover emo" }, art(todays, 52)),
+      h("div", { class: "grow", style: { textAlign: "left" } }, h("div", { class: "small spot-k" }, "⭐ Jeu du jour"), h("div", { class: "h3" }, todays.name),
+        h("div", { class: "small", style: { opacity: ".85" } }, `${todays.cat} · ${todays.min === todays.max ? todays.min : todays.min + "-" + todays.max} joueurs`))),
+    h("button", { class: "spot-rand", "aria-label": "Jeu au hasard", onclick: () => { sfx.tap(); const g = GAMES[Math.floor(Math.random() * GAMES.length)]; openGame(A, g.id); } }, h("span", { style: { fontSize: "26px" } }, "🎲"), h("small", null, "Au hasard")));
+
+  wrap.append(hero, daily, spot, h("div", { style: { height: "12px" } }), join, invBox, roomsBox, favBox, topBox,
     h("div", { class: "section" }, h("div", { class: "h3" }, "Tous les jeux"), count), search, chips, sortSel, grid);
   main.append(wrap);
   const onInv = () => drawInv();
@@ -148,7 +159,7 @@ function gameCard(A, g) {
     onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } } },
     coverUrl(g.id) ? h("div", { class: "cover", style: { backgroundImage: `url(${coverUrl(g.id)})` } }) : null,
     h("div", { class: "shine" }),
-    coverUrl(g.id) ? null : h("div", { class: "art" }, tile(g.icon, 54, g.color)),
+    coverUrl(g.id) ? null : h("div", { class: "art" + (g.emoji ? " big" : "") }, art(g, g.emoji ? 78 : 54)),
     heart(A, g),
     h("div", { class: "nm" }, g.name),
     h("div", { class: "meta" },
@@ -159,7 +170,7 @@ function gameCard(A, g) {
 function miniCard(A, g) {
   const st = statOf(A, g.id);
   return h("button", { class: "minicard", style: `--gc:${g.color}`, "aria-label": g.name, onclick: () => { sfx.tap(); openGame(A, g.id); } },
-    h("div", { class: "mc-art", style: coverUrl(g.id) ? { backgroundImage: `url(${coverUrl(g.id)})` } : {} }, coverUrl(g.id) ? null : tile(g.icon, 44, g.color)),
+    h("div", { class: "mc-art", style: coverUrl(g.id) ? { backgroundImage: `url(${coverUrl(g.id)})` } : {} }, coverUrl(g.id) ? null : art(g, 44)),
     h("div", { class: "mc-nm" }, g.name),
     h("div", { class: "mc-st" }, st.p ? `${st.p} parties · ${st.w} V` : "Jamais joué"));
 }
@@ -265,7 +276,7 @@ export async function openGame(A, id) {
   const body = h("div", { class: "stack gsheet" },
     h("div", { class: "gsheet-cover", style: `--gc:${g.color}` + (coverUrl(id) ? `;background-image:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.45)),url(${coverUrl(id)})` : "") },
       favBtn,
-      h("div", { class: "row gap" }, coverUrl(id) ? null : tile(g.icon, 56, g.color), h("div", null, h("div", { class: "h1" }, meta.name), h("div", { class: "small" }, meta.desc)))),
+      h("div", { class: "row gap" }, coverUrl(id) ? null : art(g, 56), h("div", null, h("div", { class: "h1" }, meta.name), h("div", { class: "small" }, meta.desc)))),
     h("div", { class: "gstats" },
       h("div", null, h("b", null, fmt(st.p)), h("span", null, "parties")),
       h("div", null, h("b", null, fmt(st.w)), h("span", null, "victoires")),

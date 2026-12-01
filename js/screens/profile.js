@@ -29,6 +29,7 @@ export function render(A, main) {
         h("div", { class: "stat glass" }, h("b", null, fmt(p.wins)), h("span", null, "victoires")),
         h("div", { class: "stat glass" }, h("b", null, p.games ? Math.round((100 * p.wins) / p.games) + "%" : "-"), h("span", null, "de réussite"))),
       h("button", { class: "btn purple block big", onclick: () => A.go("/stats") }, "📊 Voir toutes mes statistiques"),
+      badgesCard(p),
       h("div", { class: "card glass stack" },
         h("div", { class: "h3" }, "Mon compte"),
         row("crayon", "Nom affiché", p.display_name, editName),
@@ -83,6 +84,40 @@ export function render(A, main) {
     file.value = "";
   }
   draw();
+}
+
+// badges : objectifs à débloquer, calculés à partir du profil
+export function badges(p) {
+  const st = Object.values(p.stats || {});
+  const kinds = st.filter((x) => x.p > 0).length;
+  const bestP = Math.max(0, ...st.map((x) => x.p || 0)), bestW = Math.max(0, ...st.map((x) => x.w || 0));
+  const lvl = levelOf(p.xp || 0).lvl;
+  const B = (em, nm, desc, v, goal) => ({ em, nm, desc, v: Math.min(v, goal), goal, ok: v >= goal });
+  return [
+    B("🎮", "Premier pas", "Joue ta première partie", p.games || 0, 1),
+    B("🔟", "Habitué", "10 parties jouées", p.games || 0, 10),
+    B("💯", "Centurion", "100 parties jouées", p.games || 0, 100),
+    B("🏆", "Vainqueur", "Gagne une partie", p.wins || 0, 1),
+    B("🥇", "Champion", "25 victoires", p.wins || 0, 25),
+    B("👑", "Légende", "100 victoires", p.wins || 0, 100),
+    B("🧭", "Explorateur", "Essaie 10 jeux différents", kinds, 10),
+    B("🌍", "Globe-trotter", "Essaie 30 jeux différents", kinds, 30),
+    B("🎪", "Touche-à-tout", "Essaie 60 jeux différents", kinds, 60),
+    B("🎯", "Spécialiste", "20 parties au même jeu", bestP, 20),
+    B("🧠", "Stratège", "10 victoires au même jeu", bestW, 10),
+    B("🔥", "Fidèle", "7 jours de coffre d'affilée", p.daily_streak || 0, 7),
+    B("❤️", "Coup de cœur", "5 jeux en favoris", (p.favorites || []).length, 5),
+    B("⭐", "Étoile montante", "Atteins le niveau 10", lvl, 10),
+  ];
+}
+function badgesCard(p) {
+  const list = badges(p);
+  const n = list.filter((b) => b.ok).length;
+  return h("div", { class: "card glass stack" },
+    h("div", { class: "row between" }, h("div", { class: "h3" }, "🏅 Badges"), h("span", { class: "small dim" }, `${n} / ${list.length}`)),
+    h("div", { class: "badges" }, list.map((b) => h("div", { class: "badge-c" + (b.ok ? " ok" : ""), title: b.desc },
+      h("div", { class: "b-em" }, b.em), h("b", null, b.nm), h("small", null, b.desc),
+      b.ok ? null : h("div", { class: "b-bar" }, h("i", { style: { width: Math.round((100 * b.v) / b.goal) + "%" } }))))));
 }
 
 // recadre au carré et compresse en JPEG
