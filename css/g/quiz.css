@@ -1,0 +1,71 @@
+/* base commune des quiz flash (générée pour chaque jeu, préfixe g-quiz) */
+.g-quiz { --acc: #7C3AED; max-width: 560px; margin: 0 auto; padding: 0 2px 16px; display: flex; flex-direction: column; gap: 12px; }
+.g-quiz-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.g-quiz-num { font-family: var(--title); font-size: 17px; font-weight: 800; }
+.g-quiz-tag { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 20%, transparent); color: var(--txt); font-weight: 700; font-size: 12.5px; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+.g-quiz-skull { font-size: 12.5px; font-weight: 700; color: var(--red); }
+.g-quiz-me { margin-left: auto; color: var(--dim); } .g-quiz-me b { color: var(--txt); font-size: 17px; font-family: var(--title); }
+.g-quiz-prog { height: 6px; border-radius: 6px; background: var(--card2); overflow: hidden; margin-top: 6px; }
+.g-quiz-prog i { display: block; height: 100%; background: var(--acc); border-radius: 6px; transition: width .4s ease; }
+.g-quiz-card { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 20px 18px; box-shadow: 0 6px 0 var(--line); animation: g-quiz-pop .28s ease both; text-align: center; }
+.g-quiz-intro { text-align: center; padding: 40px 10px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.g-quiz-ready { font-family: var(--title); font-size: 44px; font-weight: 800; color: var(--acc); animation: g-quiz-pulse 1s ease infinite; }
+.g-quiz-countdown { width: 100%; max-width: 320px; height: 8px; border-radius: 8px; background: var(--card2); overflow: hidden; }
+.g-quiz-countdown i { display: block; height: 100%; background: var(--acc); transform-origin: left; animation: g-quiz-shrink linear both; }
+.g-quiz-speed { height: 10px; border-radius: 10px; background: var(--card2); overflow: hidden; }
+.g-quiz-speed i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); transform-origin: left; animation: g-quiz-shrink linear both; }
+.g-quiz-ask { display: flex; flex-direction: column; gap: 14px; }
+.g-quiz-banner { text-align: center; font-family: var(--title); font-weight: 800; font-size: 22px; padding: 10px; border-radius: 16px; animation: g-quiz-pop .3s ease both; }
+.g-quiz-banner.ok { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--txt); }
+.g-quiz-banner.bad { background: color-mix(in srgb, var(--red) 22%, transparent); color: var(--txt); }
+.g-quiz-banner.watch { background: var(--card2); }
+.g-quiz-reveal { display: flex; flex-direction: column; gap: 12px; }
+.g-quiz-expl { margin-top: 10px; color: var(--dim); font-size: 15px; line-height: 1.4; }
+.g-quiz-results { display: flex; flex-direction: column; gap: 6px; }
+.g-quiz-res { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto auto; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14px; animation: g-quiz-in .3s ease both; }
+.g-quiz-res.me { border-color: var(--acc); }
+.g-quiz-res-n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-quiz-res-a { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-quiz-res-t { color: var(--dim2); font-size: 12px; }
+.g-quiz-res.ok .g-quiz-res-p { color: var(--green); } .g-quiz-res.bad .g-quiz-res-p { color: var(--red); }
+.g-quiz-res.ok .g-quiz-res-a::before { content: "✓ "; color: var(--green); } .g-quiz-res.bad .g-quiz-res-a::before { content: "✗ "; color: var(--red); }
+.g-quiz-next { display: flex; flex-direction: column; gap: 6px; align-items: center; color: var(--dim); font-size: 13px; }
+.g-quiz-next .g-quiz-countdown { max-width: 220px; height: 6px; }
+.g-quiz-next.end { font-family: var(--title); font-size: 20px; color: var(--txt); }
+.g-quiz-status { display: flex; flex-direction: column; gap: 8px; }
+.g-quiz-whos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.g-quiz-who { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--card2); color: var(--dim); }
+.g-quiz-who.done { background: color-mix(in srgb, var(--green) 22%, transparent); color: var(--txt); }
+@keyframes g-quiz-pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes g-quiz-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes g-quiz-pulse { 50% { transform: scale(1.08); } }
+@keyframes g-quiz-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* propre au quiz culture générale */
+.g-quiz-qwrap { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.g-quiz-card { border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); box-shadow: 0 6px 0 color-mix(in srgb, var(--acc) 35%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 12%, var(--card)), var(--card)); }
+.g-quiz-q { font-family: var(--title); font-size: clamp(19px, 5.4vw, 25px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.g-quiz-q.small { font-size: 16px; font-weight: 600; color: var(--dim); margin-bottom: 10px; }
+.g-quiz-streak { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #FF9600, #FF4B4B); color: #fff; animation: g-quiz-pulse 1.2s ease infinite; }
+.g-quiz-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 520px) { .g-quiz-grid { grid-template-columns: 1fr 1fr; } }
+.g-quiz-a { --c: #3B82F6; --cd: #1D4ED8; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 0; border-radius: 18px; background: var(--c); color: #fff; font-family: var(--title); font-size: clamp(16px, 4.5vw, 19px); font-weight: 700; line-height: 1.15; text-align: left; box-shadow: 0 5px 0 var(--cd); cursor: pointer; animation: g-quiz-pop .3s ease both; transition: transform .12s, opacity .25s, box-shadow .12s, filter .2s; }
+.g-quiz-a.a0 { --c: #E5484D; --cd: #B42318; } .g-quiz-a.a1 { --c: #2F7DE1; --cd: #1E5BB0; }
+.g-quiz-a.a2 { --c: #E8A317; --cd: #B07A0C; } .g-quiz-a.a3 { --c: #22A559; --cd: #177A40; }
+.g-quiz-a:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--cd); }
+.g-quiz-a.picked { outline: 4px solid var(--gold); outline-offset: 2px; transform: scale(1.02); }
+.g-quiz-a.off { opacity: .3; filter: saturate(.4); }
+.g-quiz-a:disabled { cursor: default; }
+.g-quiz-l { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.22); font-size: 18px; font-weight: 800; }
+.g-quiz-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.g-quiz-list { display: flex; flex-direction: column; gap: 7px; text-align: left; }
+.g-quiz-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--card2); border: 2px solid transparent; font-weight: 700; font-size: 15px; animation: g-quiz-in .3s ease both; opacity: .75; }
+.g-quiz-row .g-quiz-l { width: 28px; height: 28px; font-size: 15px; background: var(--line); color: var(--txt); }
+.g-quiz-row.good { opacity: 1; background: color-mix(in srgb, var(--green) 24%, var(--card)); border-color: var(--green); animation: g-quiz-in .3s ease both, g-quiz-glow 1s ease .4s 2; }
+.g-quiz-row.good .g-quiz-l { background: var(--green); color: #fff; }
+.g-quiz-row.bad { opacity: 1; background: color-mix(in srgb, var(--red) 14%, var(--card)); }
+.g-quiz-row.bad.mine { border-color: var(--red); }
+.g-quiz-row.good.mine { box-shadow: 0 0 0 3px var(--gold); }
+.g-quiz-who { display: flex; flex: none; }
+.g-quiz-av { width: 26px; height: 26px; border-radius: 50%; overflow: hidden; margin-left: -6px; border: 2px solid var(--card); background: var(--card2); display: grid; place-items: center; animation: g-quiz-pop .3s ease .3s both; }
+.g-quiz-av svg, .g-quiz-av img { width: 100%; height: 100%; display: block; }
+@keyframes g-quiz-glow { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 35%, transparent); } }
