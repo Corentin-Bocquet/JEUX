@@ -1,0 +1,5 @@
+@import url("devinette.css");
+.g-interdits { --gc: #DC2626; }
+.g-interdits-ban { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 2px dashed rgba(255,255,255,.35); }
+.g-interdits-ban small { width: 100%; font-size: 12px; opacity: .9; }
+.g-interdits-ban s { padding: 4px 11px; border-radius: 99px; background: rgba(0,0,0,.28); font-weight: 800; font-size: 15px; text-decoration-thickness: 2px; text-decoration-color: #FECACA; }

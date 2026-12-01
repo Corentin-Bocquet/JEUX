@@ -1,0 +1,5 @@
+@import url("devinette.css");
+.g-mimes { --gc: #BE123C; }
+.g-mimes-emo { font-size: 46px; line-height: 1.1; margin-bottom: 2px; animation: g-mimes-wiggle 1.6s ease-in-out infinite; }
+@keyframes g-mimes-wiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.g-mimes-swap { margin-top: 8px; }

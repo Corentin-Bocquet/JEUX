@@ -1,0 +1,21 @@
+@import url("devinette.css");
+.g-celebrites { --gc: #DB2777; }
+.g-celebrites-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.g-celebrites-team { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-radius: 18px; color: #fff; font-weight: 800; font-size: 14px;
+  opacity: .62; transition: opacity var(--t-fast), transform var(--t-fast); }
+.g-celebrites-team b { font-family: var(--title); font-size: 24px; }
+.g-celebrites-team.red { background: linear-gradient(150deg, #F87171, #B91C1C); box-shadow: 0 4px 0 #7F1D1D; }
+.g-celebrites-team.blue { background: linear-gradient(150deg, #60A5FA, #1D4ED8); box-shadow: 0 4px 0 #1E3A8A; }
+.g-celebrites-team.on { opacity: 1; transform: translateY(-2px); outline: 3px solid var(--gold); outline-offset: 2px; }
+.g-celebrites-manche { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: var(--card); border: 2px solid var(--line); }
+.g-celebrites-manche.intro { border-color: var(--gc); background: color-mix(in srgb, var(--gc) 14%, var(--card)); }
+.g-celebrites-memo { font-size: 38px; line-height: 1; }
+.g-celebrites-manche small { display: block; font-size: 12px; color: var(--dim); font-weight: 700; }
+.g-celebrites-manche b { font-family: var(--title); font-size: 20px; }
+.g-celebrites-manche p { margin: 2px 0 0; font-size: 13.5px; color: var(--dim); }
+.g-celebrites-pad { display: flex; flex-direction: column; gap: 8px; }
+.g-celebrites-out { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); font-size: 26px; }
+.g-celebrites-out em { font-size: 13px; color: var(--dim); font-style: normal; }
+.g-celebrites-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; max-height: 176px; overflow-y: auto; padding: 6px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+.g-celebrites-grid button { aspect-ratio: 1; min-height: 40px; font-size: 24px; border-radius: 10px; background: transparent; }
+.g-celebrites-grid button:active { background: var(--card2); transform: scale(.9); }

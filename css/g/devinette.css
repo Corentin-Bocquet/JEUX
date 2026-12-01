@@ -1,0 +1,70 @@
+/* Pièces communes des jeux de mots à deviner (js/games/lib/devinette_view.js) :
+   importé par celebrites.css, interdits.css et mimes.css. --gc = couleur du jeu */
+.g-dv { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.g-dv-head { display: flex; flex-direction: column; gap: 8px; }
+.g-dv-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.g-dv-row .g-dv-clock { margin-left: auto; }
+.g-dv-main { display: flex; flex-direction: column; gap: 10px; }
+
+/* chrono */
+.g-dv-clock { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 99px; background: var(--card); border: 2px solid var(--line); }
+.g-dv-clock b { font-family: var(--title); font-size: 18px; min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.g-dv-clock-bar { width: 64px; height: 10px; border-radius: 99px; background: var(--card2); overflow: hidden; }
+.g-dv-clock-bar i { display: block; height: 100%; border-radius: 99px; background: var(--green); transition: width .25s linear; }
+.g-dv-clock.hurry { border-color: var(--red); animation: g-dv-shake .5s ease-in-out infinite; }
+.g-dv-clock.hurry b { color: var(--red); }
+.g-dv-clock.hurry i { background: var(--red); }
+@keyframes g-dv-shake { 50% { transform: scale(1.06); } }
+
+/* carte secrète (seul celui qui fait deviner la voit) */
+.g-dv-secret { border-radius: 26px; padding: 16px 14px 14px; text-align: center; color: #fff;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.25), transparent 62%), linear-gradient(160deg, var(--gc), color-mix(in srgb, var(--gc) 55%, #000));
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--gc) 45%, #000), 0 14px 26px rgba(0,0,0,.28); }
+.g-dv-secret small { display: block; font-size: 13px; font-weight: 700; opacity: .9; letter-spacing: .3px; }
+.g-dv-word { font-family: var(--title); font-size: clamp(28px, 9vw, 40px); line-height: 1.1; margin: 4px 0 6px; overflow-wrap: anywhere; }
+.g-dv-rule { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: rgba(0,0,0,.22); }
+@keyframes g-dv-pop { from { transform: scale(.88); opacity: 0; } }
+
+/* bandeau « à qui de jouer » */
+.g-dv-turn { border-radius: 22px; padding: 14px; text-align: center; background: var(--card); border: 2px solid var(--line); }
+.g-dv-turn.small { padding: 10px 12px; }
+.g-dv-turn.red { border-color: color-mix(in srgb, #EF4444 60%, var(--line)); background: color-mix(in srgb, #EF4444 12%, var(--card)); }
+.g-dv-turn.blue { border-color: color-mix(in srgb, #3B82F6 60%, var(--line)); background: color-mix(in srgb, #3B82F6 12%, var(--card)); }
+.g-dv-turn.me { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card)); }
+.g-dv-big { font-family: var(--title); font-size: 21px; line-height: 1.15; }
+.g-dv-turn.small .g-dv-big { font-size: 18px; }
+.g-dv-turn p { margin: 4px 0 0; font-size: 14px; color: var(--dim); }
+.g-dv-go { margin-top: 12px; min-height: 56px; font-size: 18px; }
+
+/* résumé du tour précédent */
+.g-dv-recap { padding: 10px 12px; border-radius: 18px; background: var(--card); border: 2px dashed var(--line); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.g-dv-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.g-dv-tags span { padding: 3px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: color-mix(in srgb, var(--green) 20%, var(--card)); }
+.g-dv-tags span.miss { background: color-mix(in srgb, var(--red) 16%, var(--card)); }
+
+/* saisie */
+.g-dv-bar { display: flex; flex-direction: column; gap: 8px; }
+.g-dv-bar:empty { display: none; }
+.g-dv-form { display: flex; gap: 8px; align-items: stretch; }
+.g-dv-form .input { flex: 1; min-width: 0; }
+.g-dv-form .btn { flex: none; min-height: 52px; }
+.g-dv-tools { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* fil : le plus récent en haut */
+.g-dv-feed { display: flex; flex-direction: column; gap: 6px; }
+.g-dv-empty { text-align: center; color: var(--dim); font-size: 14px; padding: 10px; }
+.g-dv-clue { align-self: flex-start; max-width: 92%; padding: 8px 14px 10px; border-radius: 6px 20px 20px 20px; background: color-mix(in srgb, var(--gc) 18%, var(--card)); border: 2px solid color-mix(in srgb, var(--gc) 45%, var(--line)); font-size: 16.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.g-dv-who { display: block; font-size: 11.5px; font-weight: 700; color: var(--dim); margin-bottom: 2px; }
+.g-dv-guess { align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; max-width: 92%; padding: 6px 12px; border-radius: 99px; background: var(--card); border: 2px solid var(--line); font-size: 14px; color: var(--txt); }
+.g-dv-guess span { color: var(--dim); font-size: 12px; }
+.g-dv-guess b { overflow-wrap: anywhere; }
+.g-dv-guess.me { border-color: var(--blue); }
+.g-dv-guess.tap { cursor: pointer; min-height: 44px; border-color: var(--gold); }
+.g-dv-guess em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--gold); }
+.g-dv-ok { align-self: center; padding: 8px 14px; border-radius: 16px; font-size: 14.5px; background: color-mix(in srgb, var(--green) 22%, var(--card)); border: 2px solid var(--green); }
+.g-dv-ok.new { animation: g-dv-pop .35s cubic-bezier(.3, 1.5, .5, 1); }
+.g-dv-pass { align-self: center; font-size: 13px; color: var(--dim); }
+.g-dv .pop { animation: g-dv-pop .3s ease-out; }
+.g-dv-feed .new { animation: g-dv-in .28s ease-out; }
+@keyframes g-dv-in { from { transform: translateY(-8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .g-dv *, .g-dv { animation: none !important; } }
