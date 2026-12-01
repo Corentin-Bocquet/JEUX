@@ -1,0 +1,36 @@
+.g-billard { display: flex; flex-direction: column; align-items: center; gap: 8px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; max-width: 560px; margin: 0 auto; }
+.g-billard .turnmsg { width: 100%; }
+.g-billard-hud { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 500px; }
+.g-billard-chip { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 5px 10px; min-width: 0; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.g-billard-chip.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 200, 0, .18); transform: translateY(-1px); }
+.g-billard-who { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 3px; }
+.g-billard-who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-billard-wins { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+.g-billard-grp { font-size: 11px; color: var(--dim); font-weight: 800; text-transform: uppercase; letter-spacing: .4px; margin-left: auto; white-space: nowrap; }
+.g-billard-mini { display: flex; align-items: center; gap: 3px; min-height: 14px; flex-wrap: wrap; font-size: 11px; color: var(--dim); }
+.g-billard-mini i { width: 15px; height: 15px; border-radius: 50%; background: var(--c); box-shadow: inset -2px -2px 3px rgba(0,0,0,.35), inset 2px 2px 2px rgba(255,255,255,.35); display: inline-block; }
+.g-billard-mini i.st { background: linear-gradient(#F7F5EE 0 30%, var(--c) 30% 70%, #F7F5EE 70%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.g-billard-mini i.gone { opacity: .18; }
+.g-billard-mini i.eight { width: 16px; height: 16px; outline: 2px solid var(--gold); outline-offset: 1px; }
+.g-billard-stage { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; }
+.g-billard-tablewrap { position: relative; }
+.g-billard-canvas { display: block; touch-action: none; border-radius: 14px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+.g-billard-power { width: 50px; flex: 0 0 50px; display: flex; flex-direction: column; align-items: center; gap: 6px; touch-action: none; cursor: ns-resize; opacity: .45; transition: opacity .2s; }
+.g-billard.my-turn .g-billard-power { opacity: 1; }
+.g-billard-plabel { font-family: var(--title); font-size: 15px; line-height: 1; text-align: center; color: var(--txt); display: flex; flex-direction: column; align-items: center; }
+.g-billard-plabel b { font-size: 20px; color: var(--gold); animation: gBillard-nudge 1.4s ease-in-out infinite; }
+.g-billard:not(.my-turn) .g-billard-plabel b { animation: none; }
+@keyframes gBillard-nudge { 50% { transform: translateY(5px); } }
+.g-billard-track { position: relative; flex: 1; width: 40px; border-radius: 20px; background: var(--card2); border: 2px solid var(--line); overflow: hidden; }
+.g-billard-fill { position: absolute; left: 0; right: 0; top: 0; height: 0; border-radius: 0 0 18px 18px; opacity: .85; }
+.g-billard-butt { position: absolute; left: 50%; top: 6px; width: 14px; margin-left: -7px; height: 34%; border-radius: 7px; background: linear-gradient(#3B82F6 0 5%, #F5F1E6 5% 10%, #D6A866 10% 60%, #1B1B1F 60% 64%, #5B2A12 64%); box-shadow: 0 3px 8px rgba(0,0,0,.35); }
+.g-billard-ctrl { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 500px; }
+.g-billard-fine { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--txt); font-size: 22px; font-weight: 900; touch-action: none; box-shadow: 0 3px 0 var(--line); -webkit-tap-highlight-color: transparent; }
+.g-billard-fine:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.g-billard:not(.my-turn) .g-billard-fine { visibility: hidden; }
+.g-billard-hint { flex: 1; text-align: center; font-size: 13px; color: var(--dim); font-weight: 700; line-height: 1.3; min-height: 34px; display: flex; align-items: center; justify-content: center; }
+.g-billard-big { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.5); opacity: 0; pointer-events: none; z-index: 3; width: max-content; max-width: 88%; text-align: center;
+  font-family: var(--title); font-size: 22px; line-height: 1.15; color: #fff; padding: 10px 16px; border-radius: 16px; background: rgba(12, 20, 40, .88); box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: opacity .2s, transform .3s cubic-bezier(.2, 1.6, .4, 1); }
+.g-billard-big.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.g-billard-big.gold { background: linear-gradient(135deg, #B7791F, #F5B301); color: #1A1200; }
+.g-billard-big.red { background: rgba(185, 28, 28, .93); }

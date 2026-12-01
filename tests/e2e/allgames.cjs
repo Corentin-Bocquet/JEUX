@@ -2,6 +2,9 @@ const { chromium } = require("playwright");
 const OUTDIR = process.argv[2] || "test-results"; require("fs").mkdirSync(OUTDIR, { recursive: true });
 const GAMES = (process.argv[3] || "puissance4,yams,huit,blackjack,poker,bataille,dames,sudoku,motus,motsmeles,fleches,bowling").split(",");
 (async () => {
+  // robots adverses : 2, sauf pour les jeux à 2 joueurs maximum
+  const REG = (await import(require("path").resolve(__dirname, "../../js/games/index.js"))).GAMES;
+  const BOTS = Object.fromEntries(REG.map((x) => [x.id, Math.max(0, Math.min(2, x.max - 1))]));
   const b = await chromium.launch(require("fs").existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: "dark" });
   const p = await ctx.newPage();
@@ -18,7 +21,7 @@ const GAMES = (process.argv[3] || "puissance4,yams,huit,blackjack,poker,bataille
   await p.waitForSelector(".gcard");
   for (const g of GAMES) {
     const t0 = Date.now();
-    await p.evaluate((g) => { sessionStorage.setItem("jeux.solo", JSON.stringify({ id: g, settings: { level: 2, turnTime: 0, rounds: 2, hands: 6, frames: 5, len: 5, words: 12, size: 10, horses: 2 }, bots: ["puissance4","dames","bataille"].includes(g) ? 1 : 2 })); location.hash = "/solo/" + g; }, g);
+    await p.evaluate(([g, nb]) => { sessionStorage.setItem("jeux.solo", JSON.stringify({ id: g, settings: { level: 2, turnTime: 0, rounds: 2, hands: 6, frames: 5, len: 5, words: 12, size: 10, horses: 2 }, bots: nb })); location.hash = "/solo/" + g; }, [g, BOTS[g]]);
     // première partie : la fenêtre des règles doit apparaître et lancer la partie une fois fermée
     await p.waitForSelector("text=J'ai compris, on joue !", { timeout: 8000 });
     await p.click("text=J'ai compris, on joue !");
