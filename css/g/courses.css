@@ -1,0 +1,72 @@
+.g-courses { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.g-courses-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 20px; color: #F0FFF4;
+  background: radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(160deg, #166534, #052E16); border: 2px solid #C9A227; box-shadow: 0 4px 0 #022C14; }
+.g-courses-title { font-family: var(--title); font-size: 18px; line-height: 1.1; }
+.g-courses-sub { font-size: 11.5px; font-weight: 700; opacity: .85; }
+.g-courses-bank { text-align: right; display: flex; flex-direction: column; }
+.g-courses-bank small { font-size: 10.5px; opacity: .8; font-weight: 700; }
+.g-courses-bank b { font-family: var(--title); font-size: 20px; color: #FFD66B; white-space: nowrap; line-height: 1.1; }
+.g-courses-call { text-align: center; font-weight: 800; font-size: 13.5px; min-height: 4px; }
+.g-courses-field { display: flex; flex-direction: column; gap: 5px; }
+.g-courses-horse { display: grid; grid-template-columns: 30px 1fr 72px 72px; gap: 6px; align-items: center; padding: 5px 6px 5px 8px; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--hc); animation: g-courses-in .3s ease-out both; }
+@keyframes g-courses-in { from { transform: translateX(-10px); opacity: 0; } }
+.g-courses-saddle { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #fff; font-weight: 900; font-size: 14px; text-shadow: 0 1px 1px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.7); vertical-align: middle; }
+.g-courses-hname { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.g-courses-hname b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-courses-fav { margin-left: 5px; font-size: 9.5px; font-weight: 900; text-transform: uppercase; padding: 1px 5px; border-radius: 99px; background: var(--gold); color: #3B2A00; vertical-align: 2px; }
+.g-courses-hname small { color: var(--dim); font-size: 11.5px; font-weight: 700; }
+.g-courses-hname i { font-style: normal; display: inline-block; min-width: 13px; text-align: center; margin-left: 2px; border-radius: 4px; }
+.g-courses-hname i.w { background: var(--gold); color: #3B2A00; }
+.g-courses-hname i.p { color: var(--green); }
+.g-courses-odd { position: relative; min-height: 46px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
+  background: var(--card2); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line); color: var(--txt); transition: transform var(--t-fast); }
+.g-courses-odd:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.g-courses-odd small { font-size: 10px; font-weight: 800; color: var(--dim); text-transform: uppercase; }
+.g-courses-odd b { font-family: var(--title); font-size: 18px; }
+.g-courses-odd.g b { color: #E8A21A; }
+.g-courses-odd.p b { color: var(--blue); }
+.g-courses-odd.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, var(--card2)); }
+.g-courses-odd:disabled { opacity: .75; }
+.g-courses-stake { position: absolute; top: -8px; right: -4px; padding: 0 5px; border-radius: 99px; background: var(--gold); color: #3B2A00; font-size: 10.5px; font-weight: 900; animation: g-courses-pop .25s cubic-bezier(.3,1.6,.6,1); }
+@keyframes g-courses-pop { from { transform: scale(0); } }
+.g-courses-ctrl { display: flex; flex-direction: column; gap: 7px; }
+.g-courses-amts button { font-size: 13px; padding: 0 2px; }
+.g-courses-others { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.g-courses-pl { padding: 4px 10px; border-radius: 99px; background: var(--card); border: 2px solid var(--line); font-size: 12.5px; font-weight: 700; }
+.g-courses-pl.ok { border-color: var(--green); }
+.g-courses-trackwrap { display: flex; flex-direction: column; gap: 6px; }
+.g-courses-say { text-align: center; font-family: var(--title); font-size: 17px; padding: 5px 10px; border-radius: 14px; background: #0B1F12; color: #FFD66B; border: 2px solid #C9A227; min-height: 24px; }
+.g-courses-track { position: relative; border-radius: 16px; padding: 4px 0; overflow: hidden; border: 3px solid #F4F1E6;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 26px, transparent 26px 52px), linear-gradient(180deg, #A0662E, #8A5424); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.g-courses-lane { position: relative; height: 40px; border-bottom: 1.5px dashed rgba(255,255,255,.35); }
+.g-courses-lane:last-child { border-bottom: 0; }
+.g-courses-runner { position: absolute; left: 0; top: 0; height: 40px; width: 46px; display: grid; place-items: center; will-change: transform; }
+.g-courses-emo { font-size: 32px; line-height: 1; transform: scaleX(-1); display: inline-block; }
+.g-courses-runner.run .g-courses-emo { animation: g-courses-gallop .28s ease-in-out infinite alternate; }
+@keyframes g-courses-gallop { from { transform: scaleX(-1) translateY(1px) rotate(3deg); } to { transform: scaleX(-1) translateY(-3px) rotate(-4deg); } }
+.g-courses-runner.down { filter: grayscale(1); opacity: .6; }
+.g-courses-runner.down .g-courses-emo { transform: scaleX(-1) rotate(80deg); }
+.g-courses-num { position: absolute; left: 2px; bottom: 1px; min-width: 16px; height: 16px; border-radius: 5px; color: #fff; font-size: 10.5px; font-weight: 900; display: grid; place-items: center; border: 1.5px solid #fff; }
+.g-courses-finish { position: absolute; top: 0; bottom: 0; right: 8px; width: 8px; background: repeating-linear-gradient(180deg, #fff 0 8px, #111 8px 16px); opacity: .9; }
+.g-courses-jump { position: absolute; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(180deg, #2F7D32 0 10px, #1B4D1E 10px 14px); border-radius: 3px; opacity: .9; }
+.g-courses-mybets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; font-size: 13px; font-weight: 700; }
+.g-courses-mybets span { padding: 3px 8px; border-radius: 99px; background: var(--card); border: 1.5px solid var(--line); }
+.g-courses-mybets span.ok { border-color: var(--green); }
+.g-courses-mybets span.ko { opacity: .7; }
+.g-courses-mybets .g-courses-saddle { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
+.g-courses-podium { display: flex; flex-direction: column; gap: 4px; animation: g-courses-in .35s ease-out; }
+.g-courses-prow { display: grid; grid-template-columns: 34px 30px 1fr auto; gap: 6px; align-items: center; padding: 5px 10px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); }
+.g-courses-prow.placed { border-color: var(--gold); }
+.g-courses-rank { font-size: 22px; text-align: center; font-weight: 800; }
+.g-courses-prow small { color: var(--dim); font-size: 11.5px; font-weight: 700; }
+.g-courses-net { text-align: center; font-family: var(--title); font-size: 20px; display: flex; flex-direction: column; gap: 5px; }
+.g-courses-net.up, .g-courses-brow .up { color: var(--green); }
+.g-courses-net.down, .g-courses-brow .down { color: var(--red); }
+.g-courses-net .g-courses-mybets { font-family: var(--font); color: var(--txt); }
+.g-courses-board { display: flex; flex-direction: column; gap: 4px; }
+.g-courses-brow { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 6px 12px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); }
+.g-courses-brow.me { border-color: var(--blue); }
+.g-courses-brow .nm { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-courses-brow span:not(.nm) { font-weight: 800; font-size: 13px; }
+.g-courses-brow b { font-family: var(--title); min-width: 70px; text-align: right; }
