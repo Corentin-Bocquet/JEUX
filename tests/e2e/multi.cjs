@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const OUT = process.argv[2] || "test-results";
 require("fs").mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(require("fs").existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" });
   const errs = [];
   const okRules = async (P) => { await P.waitForSelector("text=J'ai compris, on joue !"); await P.click("text=J'ai compris, on joue !"); await P.waitForSelector(".sheet-wrap", { state: "detached" }).catch(() => {}); };

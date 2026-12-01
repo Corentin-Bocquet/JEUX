@@ -2,7 +2,7 @@
 const { chromium } = require("playwright");
 const BASE = (process.env.BASE || "http://localhost:8765") + "/";
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(require("fs").existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   const p = await ctx.newPage();
   const errs = [];
